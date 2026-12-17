@@ -39,6 +39,8 @@ jobs:
           sed -i -E "s/storePassword \"[^\"]*\"/storePassword \"$SIGNING_PASSWORD\"/; s/keyPassword \"[^\"]*\"/keyPassword \"$SIGNING_PASSWORD\"/; s/keyAlias \"[^\"]*\"/keyAlias \"release\"/" app/build.gradle
 
       - name: Build (tablet + TV)
+        env:
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}   # Gamma Player's OpenSubtitles key (optional)
         run: bash tools/ci.sh
 
       - uses: actions/upload-artifact@v4
